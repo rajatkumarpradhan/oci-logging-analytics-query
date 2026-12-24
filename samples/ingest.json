@@ -1,0 +1,9 @@
+{
+  "default_gb_per_day": 4.0,
+  "sources": {
+    "OCI VCN Flow Logs": 12.5,
+    "OCI Object Storage Logs": 2.0,
+    "OCI Audit Logs": 0.4,
+    "OCI Load Balancer Logs": 6.0
+  }
+}

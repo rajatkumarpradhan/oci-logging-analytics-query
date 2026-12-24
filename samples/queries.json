@@ -1,0 +1,64 @@
+{
+  "queries": [
+    {
+      "name": "flowlog-top-talkers",
+      "purpose": "Top talkers from the VCN flow log in the last day",
+      "time_range": "24h",
+      "query": "'Log Source' = 'OCI VCN Flow Logs' and 'Action' = 'ACCEPT' | stats count() as hits by 'Source IP' | sort -hits | head 20"
+    },
+    {
+      "name": "flowlog-rejected-destinations",
+      "purpose": "Destinations that keep rejecting traffic over a week",
+      "time_range": "7d",
+      "query": "'Log Source' = 'OCI VCN Flow Logs' and 'Action' = 'REJECT' | stats count() as rejected by 'Destination IP' | sort -rejected | head 25"
+    },
+    {
+      "name": "audit-signin-failures",
+      "purpose": "Failed sign-ins by principal",
+      "time_range": "7d",
+      "query": "'Log Source' = 'OCI Audit Logs' and 'Response Status' = '401' | stats count() as attempts by 'Principal Name' | sort -attempts | head 10"
+    },
+    {
+      "name": "object-writes-by-bucket",
+      "purpose": "Object writes per bucket for the month",
+      "time_range": "30d",
+      "query": "'Log Source' = 'OCI Object Storage Logs' and 'Operation' = 'PUT' | timestats span = 1d count() as writes by 'Bucket Name'"
+    },
+    {
+      "name": "everything-last-month",
+      "purpose": "A scratch query someone saved before narrowing it",
+      "time_range": "all",
+      "query": "*"
+    },
+    {
+      "name": "object-head-without-sort",
+      "purpose": "The first fifty object log rows, kept for a screenshot",
+      "time_range": "30d",
+      "query": "'Log Source' = 'OCI Object Storage Logs' | head 50"
+    },
+    {
+      "name": "flowlog-command-typo",
+      "purpose": "A query with a misspelled sort",
+      "time_range": "24h",
+      "query": "'Log Source' = 'OCI VCN Flow Logs' | stats count() as hits by 'Action' | sorrt -hits"
+    },
+    {
+      "name": "flowlog-grouped-by-message",
+      "purpose": "Counting by the raw message field",
+      "time_range": "7d",
+      "query": "'Log Source' = 'OCI VCN Flow Logs' | stats count() as hits by 'Message'"
+    },
+    {
+      "name": "flowlog-top-talkers-copy",
+      "purpose": "The same query as flowlog-top-talkers, saved twice",
+      "time_range": "24h",
+      "query": "'Log Source' = 'OCI VCN Flow Logs' and 'Action' = 'ACCEPT' | stats count() as hits by 'Source IP' | sort -hits | head 20"
+    },
+    {
+      "name": "flowlog-quarter-of-rejects",
+      "purpose": "A quarter of rejects grouped by destination",
+      "time_range": "90d",
+      "query": "'Log Source' = 'OCI VCN Flow Logs' and 'Action' = 'REJECT' | stats count() as rejected by 'Destination IP'"
+    }
+  ]
+}
